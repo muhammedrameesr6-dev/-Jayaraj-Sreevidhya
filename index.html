@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayaraj &amp; Sreevidhya – The Wedding</title>
+  <meta name="description" content="Wedding Invitation of Jayaraj Kalathil &amp; Sreevidhya M · Saturday, 09 January 2027 · Raj Palace Auditorium, Poinachi, Kasaragod." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fdf4f5;
+      --paper2: #f7e2e6;
+      --sheet: rgba(255, 250, 251, 0.90);
+      --ink: #4a1c26;
+      --ink2: #7c4954;
+      --navy: #3b111b;
+      --gold: #a9803c;
+      --gold2: #d8bd85;
+      --blue: #c97885;
+      --blush: #e8b8c0;
+      --cloud: #c97885;
+      --cloud2: #f2cfd5;
+      --cloud-deep: #8b2635;
+      --line: rgba(74, 28, 38, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body:not(.entered) {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Scroll Progress Bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cloud-deep), var(--cloud2));
+      z-index: 95;
+      transition: width 0.08s linear;
+    }
+
+    /* Fixed Global Background */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(255, 255, 255, 0.92), transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 25%, rgba(242, 207, 213, 0.55), transparent 65%),
+        radial-gradient(ellipse 90% 60% at 50% 80%, rgba(232, 184, 192, 0.45), transparent 70%),
+        radial-gradient(circle at 50% 30%, #ffffff 0%, var(--paper) 55%, var(--paper2) 100%);
+      pointer-events: none;
+    }
+
+    #bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%234a1c26' stroke-opacity='0.045' stroke-width='1'%3E%3Ccircle cx='95' cy='95' r='70'/%3E%3Ccircle cx='95' cy='95' r='44'/%3E%3Cpolygon points='95,22 114,76 170,76 124,110 142,165 95,131 48,165 66,110 20,76 76,76'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 190px 190px;
+    }
+
+    /* Deep Crimson Cloud Panel Texture */
+    .crimson-panel {
+      position: relative;
+      background:
+        radial-gradient(ellipse 75% 60% at 20% 25%, rgba(139, 38, 53, 0.55), transparent 65%),
+        radial-gradient(ellipse 70% 55% at 80% 30%, rgba(122, 37, 56, 0.48), transparent 65%),
+        radial-gradient(ellipse 80% 60% at 45% 85%, rgba(92, 22, 38, 0.6), transparent 65%),
+        linear-gradient(160deg, #4b1523 0%, #3b111b 52%, #2b0b13 100%);
+      color: #fdf4f5;
+      overflow: hidden;
+    }
+
+    .crimson-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 40%, rgba(242, 207, 213, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 82% 65%, rgba(216, 189, 133, 0.07) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Falling Rose Petals */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    body.entered #petals {
+      opacity: 1;
+    }
+
+    .petal-fall {
+      position: absolute;
+      top: -12vh;
+      animation: petalDrop linear infinite;
+      will-change: transform;
+    }
+
+    .petal {
+      width: 14px;
+      height: 18px;
+      border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+      animation: petalSway ease-in-out infinite alternate;
+      opacity: 0.78;
+    }
+
+    .petal.t-light {
+      background: radial-gradient(circle at 30% 30%, #fff4f6, #f2cfd5);
+    }
+
+    .petal.t-mid {
+      background: radial-gradient(circle at 30% 30%, #f5d8dd, #c97885);
+    }
+
+    .petal.t-deep {
+      background: radial-gradient(circle at 30% 30%, #d89aa4, #8b2635);
+    }
+
+    @keyframes petalDrop {
+      0% { transform: translateY(-14vh); }
+      100% { transform: translateY(112vh); }
+    }
+
+    @keyframes petalSway {
+      0% { transform: translateX(-13px) rotate3d(1, 1, 0.2, 0deg); }
+      100% { transform: translateX(13px) rotate3d(1, 1, 0.2, 220deg); }
+    }
+
+    /* Splash / Cover Gate */
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(28px, 6vh, 52px) 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow: hidden;
+    }
+
+    #gate.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/couple-1.jpg') center 22% / cover no-repeat;
+      animation: coverDrift 26s ease-in-out infinite alternate;
+      opacity: 0.86;
+      filter: saturate(0.95) contrast(0.98);
+    }
+
+    @keyframes coverDrift {
+      0% { transform: scale(1.03); }
+      100% { transform: scale(1.11); }
+    }
+
+    .gate-veil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 44%, rgba(253, 244, 245, 0.10) 0%, rgba(253, 244, 245, 0.72) 72%, rgba(253, 244, 245, 0.96) 100%),
+        linear-gradient(180deg, rgba(253, 244, 245, 0.88) 0%, rgba(253, 244, 245, 0.16) 28%, rgba(253, 244, 245, 0.22) 56%, rgba(253, 244, 245, 0.95) 86%, rgba(253, 244, 245, 0.99) 100%);
+    }
+
+    .gate-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(169, 128, 60, 0.42);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gate-top, .gate-bottom {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gate-emblem {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .gate-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.42em;
+      color: var(--cloud-deep);
+      text-transform: uppercase;
+    }
+
+    .gate-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(30px, 8.2vw, 46px);
+      letter-spacing: 0.16em;
+      color: var(--navy);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .gate-with {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(18px, 4vw, 22px);
+      letter-spacing: 0.1em;
+      color: #7d5b24;
+      text-transform: lowercase;
+      margin: 4px 0;
+    }
+
+    .gate-rule {
+      width: 52px;
+      height: 1px;
+      background: var(--gold);
+      margin: 14px auto;
+      opacity: 0.75;
+    }
+
+    .gate-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink2);
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .gate-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      color: #fdf4f5;
+      background: linear-gradient(135deg, #4a1320, #7a2538);
+      border: 1px solid rgba(169, 128, 60, 0.55);
+      border-radius: 40px;
+      padding: 14px 34px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(74, 19, 32, 0.26);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(74, 19, 32, 0.34);
+    }
+
+    /* Sticky Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(20px, 5vw, 48px);
+      background: rgba(59, 17, 27, 0.90);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(242, 207, 213, 0.22);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    body.nav-on nav {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--cloud2);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(14px, 3vw, 28px);
+    }
+
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      color: #fdf4f5;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold2);
+    }
+
+    /* Floating Music Button */
+    #bgmBar {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    body.entered #bgmBar {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #bgmBtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 207, 213, 0.45);
+      background: rgba(59, 17, 27, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--cloud2);
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(40, 10, 18, 0.28);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    #bgmBtn:hover {
+      transform: scale(1.06);
+    }
+
+    #bgmBtn.playing {
+      border-color: var(--gold2);
+      color: var(--gold2);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding-bottom: clamp(28px, 6vh, 52px);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background: url('images/couple-1.jpg') center 18% / cover no-repeat;
+      animation: coverDrift 28s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 38%, rgba(253, 244, 245, 0.06) 0%, rgba(253, 244, 245, 0.62) 72%, rgba(253, 244, 245, 0.94) 100%),
+        linear-gradient(180deg, rgba(253, 244, 245, 0.30) 0%, rgba(253, 244, 245, 0.08) 38%, rgba(253, 244, 245, 0.72) 68%, rgba(253, 244, 245, 0.98) 92%, var(--paper) 100%);
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(169, 128, 60, 0.42);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 780px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(34px, 8.2vw, 68px);
+      letter-spacing: 0.18em;
+      color: var(--navy);
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .hero-with {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(19px, 3.8vw, 28px);
+      letter-spacing: 0.1em;
+      color: #7d5b24;
+      text-transform: lowercase;
+      margin: 4px 0;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 1px;
+      background: var(--gold);
+      margin: 18px auto 14px;
+      opacity: 0.75;
+    }
+
+    .hero-date {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(9.5px, 2.2vw, 11.5px);
+      letter-spacing: 0.34em;
+      color: var(--cloud-deep);
+      margin-bottom: 22px;
+    }
+
+    .scroll-ind {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink2);
+      transition: transform 0.3s ease;
+    }
+
+    .scroll-ind span {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+    }
+
+    .scroll-ind-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(169, 128, 60, 0.55);
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.65);
+      animation: floatDown 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Verse / Blessing Panel */
+    .verse-panel {
+      padding: clamp(64px, 10vw, 104px) clamp(24px, 6vw, 60px);
+      text-shadow: 0 1px 10px rgba(38, 10, 18, 0.55);
+    }
+
+    .verse-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hl-emblem {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: var(--gold2);
+      margin-bottom: 14px;
+    }
+
+    .hl-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.38em;
+      color: var(--cloud2);
+      margin-bottom: 24px;
+    }
+
+    .hl-verse {
+      border-left: 2px solid rgba(253, 244, 245, 0.72);
+      padding: 4px 0 4px 22px;
+      font-size: clamp(18px, 3vw, 23px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #fff8f9;
+      margin-bottom: 24px;
+    }
+
+    .hl-verse cite {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--cloud2);
+    }
+
+    .hl-tagline {
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(253, 244, 245, 0.85);
+      margin-bottom: 26px;
+    }
+
+    .hl-date-strip {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(72px, 110px));
+      border: 1px solid rgba(242, 207, 213, 0.34);
+      background: rgba(40, 10, 18, 0.28);
+    }
+
+    .hl-date-cell {
+      padding: 14px 10px;
+      text-align: center;
+      border-right: 1px solid rgba(242, 207, 213, 0.22);
+    }
+
+    .hl-date-cell:last-child {
+      border-right: none;
+    }
+
+    .hl-date-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3.6vw, 26px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .hl-date-lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 0.26em;
+      color: var(--cloud2);
+      margin-top: 4px;
+    }
+
+    /* Editorial Marquee Band */
+    .editorial-band {
+      padding: 18px 0;
+      border-top: 1px solid rgba(242, 207, 213, 0.18);
+      border-bottom: 1px solid rgba(242, 207, 213, 0.18);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      color: #fdf4f5;
+      padding-right: 28px;
+    }
+
+    .marquee-item span {
+      color: #f5d8dd;
+      margin: 0 14px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Countdown Band */
+    .cd-band {
+      background: rgba(253, 244, 245, 0.56);
+      border-top: 1px solid rgba(201, 120, 133, 0.24);
+      border-bottom: 1px solid rgba(201, 120, 133, 0.24);
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .cd-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.36em;
+      color: var(--cloud-deep);
+      margin-bottom: 22px;
+    }
+
+    .cd-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(68px, 108px));
+      border: 1px solid rgba(201, 120, 133, 0.38);
+      background: rgba(255, 252, 252, 0.72);
+    }
+
+    .cd-box {
+      padding: 16px 8px;
+      border-right: 1px solid rgba(201, 120, 133, 0.26);
+    }
+
+    .cd-box:last-child {
+      border-right: none;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 0.28em;
+      color: var(--ink2);
+      margin-top: 6px;
+    }
+
+    /* Details Section */
+    .details-section {
+      position: relative;
+      padding: clamp(64px, 10vw, 104px) 20px;
+      background: radial-gradient(circle at 85% 15%, rgba(232, 184, 192, 0.28), transparent 48%);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .s-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      color: var(--cloud-deep);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5.8vw, 48px);
+      color: var(--navy);
+      line-height: 1.12;
+    }
+
+    .s-title em {
+      font-style: italic;
+      color: var(--cloud-deep);
+    }
+
+    .s-rule {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      margin: 18px auto 22px;
+      opacity: 0.7;
+    }
+
+    .invite-lead {
+      font-size: clamp(17px, 2.5vw, 20px);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .invite-lead strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .ev-list {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .ev-card {
+      position: relative;
+    }
+
+    .ev-num {
+      position: absolute;
+      top: -18px;
+      right: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 62px;
+      font-weight: 400;
+      color: rgba(74, 28, 38, 0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .ev-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--cloud-deep);
+      margin-bottom: 6px;
+    }
+
+    .ev-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(21px, 4vw, 27px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .ev-rule {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .udc-card {
+      background: linear-gradient(180deg, rgba(255, 252, 252, 0.94), rgba(248, 232, 235, 0.94));
+      border: 1px solid rgba(201, 120, 133, 0.55);
+      border-radius: 14px;
+      padding: 8px 20px;
+      box-shadow: 0 12px 32px rgba(74, 28, 38, 0.07);
+    }
+
+    .udc-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(74, 28, 38, 0.10);
+    }
+
+    .udc-row:last-child {
+      border-bottom: none;
+    }
+
+    .udc-icon-box {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(232, 184, 192, 0.28);
+      border: 1px solid rgba(201, 120, 133, 0.34);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+    }
+
+    .udc-lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      color: var(--cloud-deep);
+      margin-bottom: 3px;
+    }
+
+    .udc-val {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .udc-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--ink2);
+      margin-top: 2px;
+    }
+
+    .udc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4a1320, #7a2538);
+      color: #fdf4f5;
+      border: 1px solid rgba(169, 128, 60, 0.45);
+      box-shadow: 0 10px 24px rgba(74, 19, 32, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      border: 1px solid rgba(201, 120, 133, 0.5);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Couple Image Area / Gallery Section */
+    .gallery-section {
+      padding: clamp(64px, 10vw, 104px) 20px;
+      border-top: 1px solid rgba(201, 120, 133, 0.22);
+      background: linear-gradient(180deg, rgba(253, 244, 245, 0.45), rgba(247, 226, 230, 0.65));
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid rgba(169, 128, 60, 0.35);
+      box-shadow: 0 14px 34px rgba(74, 28, 38, 0.10);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 42px rgba(74, 28, 38, 0.16);
+    }
+
+    .gallery-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 9px;
+      background: var(--paper2);
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      padding: 12px 6px 4px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink2);
+    }
+
+    /* Lightbox Modal */
+    #galleryLightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(34, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #galleryLightbox.open {
+      display: flex;
+    }
+
+    .lb-frame {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-frame img {
+      max-width: 88vw;
+      max-height: 84vh;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 189, 133, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
+    }
+
+    .lb-close, .lb-nav {
+      position: fixed;
+      background: rgba(59, 17, 27, 0.85);
+      border: 1px solid rgba(242, 207, 213, 0.4);
+      color: #fdf4f5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease;
+    }
+
+    .lb-close:hover, .lb-nav:hover {
+      background: var(--cloud-deep);
+    }
+
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+    /* Family Section */
+    .family-section {
+      padding: clamp(68px, 10vw, 112px) 20px;
+      text-shadow: 0 1px 10px rgba(38, 10, 18, 0.55);
+    }
+
+    .family-head {
+      max-width: 960px;
+      margin: 0 auto 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .family-head .s-kicker { color: var(--cloud2); }
+    .family-head .s-title { color: #ffffff; }
+    .family-head .s-title em { color: var(--cloud2); }
+
+    .family-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .family-card {
+      background: rgba(68, 18, 30, 0.48);
+      border: 1px solid rgba(242, 207, 213, 0.28);
+      padding: 34px 30px;
+      position: relative;
+    }
+
+    .family-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+      opacity: 0.65;
+    }
+
+    .fam-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 3vw, 25px);
+      letter-spacing: 0.16em;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .fam-role {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.3em;
+      color: var(--cloud2);
+      margin-bottom: 18px;
+    }
+
+    .fam-parents {
+      font-size: 18.5px;
+      color: #fdf4f5;
+      line-height: 1.55;
+    }
+
+    .fam-note {
+      font-size: 16.5px;
+      color: var(--cloud2);
+      margin-top: 6px;
+    }
+
+    .fam-rule {
+      height: 1px;
+      background: rgba(242, 207, 213, 0.25);
+      margin: 18px 0;
+    }
+
+    .fam-address {
+      font-style: italic;
+      font-size: 16.5px;
+      color: rgba(253, 244, 245, 0.85);
+    }
+
+    .family-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .div-line {
+      width: 1px;
+      height: 44px;
+      background: rgba(242, 207, 213, 0.32);
+    }
+
+    .div-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 207, 213, 0.45);
+      display: grid;
+      place-items: center;
+      background: rgba(59, 17, 27, 0.65);
+    }
+
+    .compliments-strip {
+      max-width: 960px;
+      margin: 44px auto 0;
+      padding-top: 28px;
+      border-top: 1px solid rgba(242, 207, 213, 0.22);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .compliments-lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.32em;
+      color: var(--cloud2);
+      margin-bottom: 8px;
+    }
+
+    .compliments-names {
+      font-size: 18px;
+      font-style: italic;
+      color: #fdf4f5;
+    }
+
+    /* Footer */
+    footer {
+      padding: 58px 24px 96px;
+      border-top: 1px solid rgba(242, 207, 213, 0.18);
+      text-shadow: 0 1px 10px rgba(38, 10, 18, 0.55);
+    }
+
+    .footer-grid {
+      max-width: 960px;
+      margin: 0 auto 34px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-left {
+      font-style: italic;
+      font-size: 16.5px;
+      color: rgba(253, 244, 245, 0.85);
+      line-height: 1.65;
+    }
+
+    .footer-center {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 2.8vw, 21px);
+      letter-spacing: 0.24em;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      color: var(--cloud2);
+      line-height: 1.8;
+    }
+
+    .footer-actions {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 32px;
+      border: 1px solid rgba(216, 189, 133, 0.55);
+      background: rgba(59, 17, 27, 0.65);
+      color: #fdf4f5;
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-pill:hover {
+      background: rgba(139, 38, 53, 0.75);
+      transform: translateY(-2px);
+    }
+
+    .footer-credit {
+      margin-top: 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.28em;
+      color: rgba(242, 207, 213, 0.7);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+
+      .family-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .family-divider {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .div-line {
+        width: 48px;
+        height: 1px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-right {
+        text-align: center;
+      }
+
+      .hl-date-strip {
+        grid-template-columns: repeat(2, minmax(110px, 140px));
+      }
+
+      .hl-date-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .hl-date-cell:nth-child(1), .hl-date-cell:nth-child(2) {
+        border-bottom: 1px solid rgba(242, 207, 213, 0.22);
+      }
+    }
+
+    @media print {
+      #gate, #petals, #bgmBar, nav, #progressBar, .scroll-ind, #galleryLightbox {
+        display: none !important;
+      }
+      body {
+        overflow: visible !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progressBar"></div>
+  <div id="bg"></div>
+  <div id="petals" aria-hidden="true"></div>
+
+  <!-- Splash / Cover Gate -->
+  <section id="gate" aria-label="Wedding Invitation Cover">
+    <div class="gate-bg"></div>
+    <div class="gate-veil"></div>
+    <div class="gate-frame"></div>
+
+    <div class="gate-top">
+      <div class="gate-emblem">✦</div>
+      <div class="gate-kicker">THE WEDDING CELEBRATION</div>
+    </div>
+
+    <div class="gate-bottom">
+      <div class="gate-names">
+        JAYARAJ
+        <span class="gate-with">with</span>
+        SREEVIDHYA
+      </div>
+      <div class="gate-rule"></div>
+      <div class="gate-date">Saturday · 09 January 2027</div>
+      <button class="gate-btn" id="openInviteBtn" type="button">OPEN INVITATION</button>
+    </div>
+  </section>
+
+  <!-- Sticky Navbar -->
+  <nav aria-label="Primary Navigation">
+    <a class="nav-logo" href="#home">J &amp; S</a>
+    <div class="nav-links">
+      <a href="#details">WEDDING</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#family">FAMILY</a>
+    </div>
+  </nav>
+
+  <!-- Floating Music Toggle -->
+  <div id="bgmBar">
+    <button id="bgmBtn" type="button" aria-label="Toggle ambient music" title="Toggle music">♫</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-photo"></div>
+      <div class="hero-veil"></div>
+      <div class="hero-frame"></div>
+
+      <div class="hero-overlay">
+        <h1 class="hero-title">
+          JAYARAJ
+          <span class="hero-with">with</span>
+          SREEVIDHYA
+        </h1>
+        <div class="hero-rule"></div>
+        <div class="hero-date">SATURDAY · 09 JANUARY 2027</div>
+        <a class="scroll-ind" href="#verse" aria-label="Scroll to invitation">
+          <span>SCROLL</span>
+          <div class="scroll-ind-circle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Blessing & Date Strip -->
+    <section id="verse" class="verse-panel crimson-panel">
+      <div class="verse-inner reveal">
+        <div class="hl-emblem">✦</div>
+        <div class="hl-kicker">THE WEDDING CELEBRATION · 2027</div>
+        <blockquote class="hl-verse">
+          “Two souls with but a single thought, two hearts that beat as one. With the blessings of our elders and loved ones, we begin our forever together.”
+          <cite>JAYARAJ KALATHIL &amp; SREEVIDHYA M</cite>
+        </blockquote>
+        <div class="hl-tagline">United in love, harmony, and grace</div>
+        <div class="hl-date-strip">
+          <div class="hl-date-cell">
+            <div class="hl-date-val">09</div>
+            <div class="hl-date-lbl">DATE</div>
+          </div>
+          <div class="hl-date-cell">
+            <div class="hl-date-val">JAN</div>
+            <div class="hl-date-lbl">MONTH</div>
+          </div>
+          <div class="hl-date-cell">
+            <div class="hl-date-val">2027</div>
+            <div class="hl-date-lbl">YEAR</div>
+          </div>
+          <div class="hl-date-cell">
+            <div class="hl-date-val">10:57 AM</div>
+            <div class="hl-date-lbl">MUHURTHAM</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee -->
+    <div class="editorial-band crimson-panel" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          JAYARAJ <span>✦</span> SREEVIDHYA <span>✦</span> THE WEDDING <span>✦</span> 09 JANUARY 2027 <span>✦</span> RAJ PALACE AUDITORIUM <span>✦</span> POINACHI · KASARAGOD <span>✦</span>
+        </div>
+        <div class="marquee-item">
+          JAYARAJ <span>✦</span> SREEVIDHYA <span>✦</span> THE WEDDING <span>✦</span> 09 JANUARY 2027 <span>✦</span> RAJ PALACE AUDITORIUM <span>✦</span> POINACHI · KASARAGOD <span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <section class="cd-band" aria-label="Wedding Countdown">
+      <div class="cd-heading" id="cdHeading">COUNTING DOWN</div>
+      <div class="cd-grid">
+        <div class="cd-box">
+          <div class="cd-num" id="cdDays">--</div>
+          <div class="cd-lbl">DAYS</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdHours">--</div>
+          <div class="cd-lbl">HOURS</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdMins">--</div>
+          <div class="cd-lbl">MINS</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdSecs">--</div>
+          <div class="cd-lbl">SECS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebration & Wedding Details -->
+    <section id="details" class="details-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="s-kicker">THE CELEBRATION</div>
+          <h2 class="s-title">Two hearts, <em>one blessed journey</em></h2>
+          <div class="s-rule"></div>
+          <p class="invite-lead">
+            With the blessings of our families, we joyfully invite you to celebrate the wedding of
+            <strong>Jayaraj Kalathil</strong>, son of <strong>KS Shanthappan &amp; T Karthyayani</strong>
+            (nephew of <strong>T Anandan</strong>), Ariyil House, Iriyanni, with
+            <strong>Sreevidhya M</strong>, daughter of <strong>Madhu Paniker &amp; Shyni A</strong>,
+            Sreelayam House, Perladukkam.
+          </p>
+        </div>
+
+        <div class="ev-list">
+          <article class="ev-card reveal">
+            <div class="ev-num">01</div>
+            <div class="ev-kicker">SATURDAY · 09 JANUARY 2027</div>
+            <h3 class="ev-title">WEDDING CEREMONY</h3>
+            <div class="ev-rule"></div>
+
+            <div class="udc-card">
+              <div class="udc-row">
+                <div class="udc-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="udc-lbl">MUHURTHAM TIME</div>
+                  <div class="udc-val">10:57 AM – 11:57 AM</div>
+                  <div class="udc-sub">Saturday, 09 January 2027</div>
+                </div>
+              </div>
+
+              <div class="udc-row">
+                <div class="udc-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="udc-lbl">WEDDING VENUE</div>
+                  <div class="udc-val">RAJ PALACE AUDITORIUM</div>
+                  <div class="udc-sub">Poinachi, Kasaragod</div>
+                </div>
+              </div>
+
+              <div class="udc-row">
+                <div class="udc-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="udc-lbl">CEREMONY DATE</div>
+                  <div class="udc-val">09 JANUARY 2027</div>
+                  <div class="udc-sub">Your presence and blessings are our greatest gift.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="udc-actions">
+              <a class="btn-primary" href="https://maps.app.goo.gl/oHUBrLHDpmGZkdmz7?g_st=iwb&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                VIEW VENUE ON GOOGLE MAPS
+              </a>
+              <a class="btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20of%20Jayaraj%20Kalathil%20%26%20Sreevidhya%20M&dates=20270109T052700Z/20270109T062700Z&details=Wedding%20Ceremony%20of%20Jayaraj%20Kalathil%20%26%20Sreevidhya%20M%20(10%3A57%20AM%20-%2011%3A57%20AM)&location=Raj%20Palace%20Auditorium%2C%20Poinachi%2C%20Kasaragod" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                ADD TO CALENDAR
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Image Gallery Area -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="s-kicker">OUR MOMENTS</div>
+          <h2 class="s-title">Jayaraj &amp; <em>Sreevidhya</em></h2>
+          <div class="s-rule"></div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card reveal" data-index="0" role="button" tabindex="0" aria-label="View portrait 1">
+            <div class="gallery-img-wrap">
+              <img src="images/couple-1.jpg" alt="Jayaraj and Sreevidhya in cream festive attire" />
+            </div>
+            <div class="gallery-caption">Together in grace</div>
+          </div>
+
+          <div class="gallery-card reveal" data-index="1" role="button" tabindex="0" aria-label="View portrait 2">
+            <div class="gallery-img-wrap">
+              <img src="images/couple-2.jpg" alt="Jayaraj and Sreevidhya smiling together" />
+            </div>
+            <div class="gallery-caption">Warmth &amp; laughter</div>
+          </div>
+
+          <div class="gallery-card reveal" data-index="2" role="button" tabindex="0" aria-label="View portrait 3">
+            <div class="gallery-img-wrap">
+              <img src="images/couple-3.jpg" alt="Jayaraj and Sreevidhya in traditional crimson attire" />
+            </div>
+            <div class="gallery-caption">Rooted in tradition</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+      <div class="lb-frame">
+        <img id="lbImg" src="" alt="Couple portrait preview" />
+      </div>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- Family Section -->
+    <section id="family" class="family-section crimson-panel">
+      <div class="family-head reveal">
+        <div class="s-kicker">TWO FAMILIES, ONE BOND</div>
+        <h2 class="s-title">With the blessings <em>of our families</em></h2>
+      </div>
+
+      <div class="family-grid">
+        <div class="family-card reveal">
+          <div class="fam-name">JAYARAJ KALATHIL</div>
+          <div class="fam-role">GROOM · SON OF</div>
+          <div class="fam-parents">
+            KS Shanthappan &amp; T Karthyayani
+          </div>
+          <div class="fam-note">N/o T Anandan</div>
+          <div class="fam-rule"></div>
+          <div class="fam-address">Ariyil House, Iriyanni</div>
+        </div>
+
+        <div class="family-divider" aria-hidden="true">
+          <div class="div-line"></div>
+          <div class="div-emblem">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d8bd85" stroke-width="1.2">
+              <rect x="5.6" y="5.6" width="12.8" height="12.8" />
+              <rect x="5.6" y="5.6" width="12.8" height="12.8" transform="rotate(45 12 12)" />
+            </svg>
+          </div>
+          <div class="div-line"></div>
+        </div>
+
+        <div class="family-card reveal">
+          <div class="fam-name">SREEVIDHYA M</div>
+          <div class="fam-role">BRIDE · DAUGHTER OF</div>
+          <div class="fam-parents">
+            Madhu Paniker &amp; Shyni A
+          </div>
+          <div class="fam-rule"></div>
+          <div class="fam-address">Sreelayam House, Perladukkam</div>
+        </div>
+      </div>
+
+      <div class="compliments-strip reveal">
+        <div class="compliments-lbl">WITH LOVE AND BEST WISHES</div>
+        <div class="compliments-names">Ariyil House · Sreelayam House · Relatives &amp; Friends</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="crimson-panel">
+      <div class="footer-grid">
+        <div class="footer-left">
+          With love &amp; blessings<br />
+          09 January 2027<br />
+          Poinachi, Kasaragod
+        </div>
+        <div class="footer-center">JAYARAJ &amp; SREEVIDHYA</div>
+        <div class="footer-right">
+          RAJ PALACE AUDITORIUM<br />
+          POINACHI, KASARAGOD
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="footer-pill" id="printBtn" type="button">
+          ↓ SAVE / PRINT INVITATION
+        </button>
+        <div class="footer-credit">JAYARAJ &amp; SREEVIDHYA · 2027</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const gate = document.getElementById('gate');
+      const openBtn = document.getElementById('openInviteBtn');
+      const petalsContainer = document.getElementById('petals');
+      const progressBar = document.getElementById('progressBar');
+      const bgmBtn = document.getElementById('bgmBtn');
+
+      // Falling Rose Petals
+      function spawnPetals() {
+        if (petalsContainer.childElementCount > 0) return;
+        const tones = ['t-light', 't-mid', 't-deep'];
+        for (let i = 0; i < 14; i++) {
+          const wrap = document.createElement('div');
+          wrap.className = 'petal-fall';
+          wrap.style.left = (Math.random() * 96 + 2) + 'vw';
+          wrap.style.animationDuration = (17 + Math.random() * 12) + 's';
+          wrap.style.animationDelay = (-Math.random() * 18) + 's';
+
+          const p = document.createElement('div');
+          p.className = 'petal ' + tones[i % tones.length];
+          p.style.animationDuration = (4.2 + Math.random() * 2.8) + 's';
+          wrap.appendChild(p);
+          petalsContainer.appendChild(wrap);
+        }
+      }
+
+      // Gentle Web Audio ambient chord pad for the music toggle
+      let audioCtx = null;
+      let isPlaying = false;
+      let oscNodes = [];
+
+      function startAmbientMusic() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (isPlaying) return;
+
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 2.2);
+          master.connect(audioCtx.destination);
+
+          // Warm Cmaj9 ambient pad frequencies
+          const freqs = [261.63, 329.63, 392.0, 493.88];
+          oscNodes = freqs.map((f) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            osc.connect(master);
+            osc.start();
+            return { osc, master };
+          });
+
+          isPlaying = true;
+          bgmBtn.classList.add('playing');
+          bgmBtn.textContent = '♪';
+        } catch (e) {
+          // Ignore if Web Audio is unavailable
+        }
+      }
+
+      function stopAmbientMusic() {
+        if (!isPlaying || !audioCtx) return;
+        oscNodes.forEach(({ osc, master }) => {
+          try {
+            master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+            setTimeout(() => {
+              try { osc.stop(); } catch (_) {}
+            }, 650);
+          } catch (_) {}
+        });
+        oscNodes = [];
+        isPlaying = false;
+        bgmBtn.classList.remove('playing');
+        bgmBtn.textContent = '♫';
+      }
+
+      bgmBtn.addEventListener('click', () => {
+        if (isPlaying) stopAmbientMusic();
+        else startAmbientMusic();
+      });
+
+      openBtn.addEventListener('click', () => {
+        gate.classList.add('hide');
+        document.body.classList.add('entered');
+        spawnPetals();
+        startAmbientMusic();
+      });
+
+      // Scroll Progress & Sticky Navbar
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+
+        if (scrollTop > window.innerHeight * 0.55) {
+          document.body.classList.add('nav-on');
+        } else {
+          document.body.classList.remove('nav-on');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Scroll Reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      reveals.forEach((el) => io.observe(el));
+
+      // Live Countdown to 09 Jan 2027 10:57 AM IST
+      const targetTime = new Date('2027-01-09T10:57:00+05:30').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+      const cdHeading = document.getElementById('cdHeading');
+
+      function updateCountdown() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          cdHeading.textContent = 'THE CELEBRATION HAS BEGUN';
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Gallery Lightbox
+      const galleryImages = [
+        'images/couple-1.jpg',
+        'images/couple-2.jpg',
+        'images/couple-3.jpg'
+      ];
+      let currentIdx = 0;
+      const lb = document.getElementById('galleryLightbox');
+      const lbImg = document.getElementById('lbImg');
+
+      function openLightbox(idx) {
+        currentIdx = (idx + galleryImages.length) % galleryImages.length;
+        lbImg.src = galleryImages[currentIdx];
+        lb.classList.add('open');
+      }
+
+      document.querySelectorAll('.gallery-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.index)));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(Number(card.dataset.index));
+          }
+        });
+      });
+
+      document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+      document.getElementById('lbPrev').addEventListener('click', () => openLightbox(currentIdx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => openLightbox(currentIdx + 1));
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) lb.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
+
+      // Print / Save Invitation
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+    })();
+  </script>
+</body>
+</html>
