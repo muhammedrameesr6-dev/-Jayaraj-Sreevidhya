@@ -1311,7 +1311,8 @@
 
   <!-- Floating Music Toggle -->
   <div id="bgmBar">
-    <button id="bgmBtn" type="button" aria-label="Toggle ambient music" title="Toggle music">♫</button>
+    <audio id="bgmAudio" src="assets/wedding-bgm.mp3" loop preload="auto"></audio>
+    <button id="bgmBtn" type="button" aria-label="Toggle background music" title="Toggle music">♫</button>
   </div>
 
   <!-- Main Content -->
@@ -1641,56 +1642,23 @@
         }
       }
 
-      // Gentle Web Audio ambient chord pad for the music toggle
-      let audioCtx = null;
+      // Background wedding song playback
+      const bgmAudio = document.getElementById('bgmAudio');
+      bgmAudio.volume = 0.7;
       let isPlaying = false;
-      let oscNodes = [];
 
       function startAmbientMusic() {
-        try {
-          if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-          if (isPlaying) return;
-
-          const master = audioCtx.createGain();
-          master.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          master.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 2.2);
-          master.connect(audioCtx.destination);
-
-          // Warm Cmaj9 ambient pad frequencies
-          const freqs = [261.63, 329.63, 392.0, 493.88];
-          oscNodes = freqs.map((f) => {
-            const osc = audioCtx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.value = f;
-            osc.connect(master);
-            osc.start();
-            return { osc, master };
-          });
-
+        bgmAudio.play().then(() => {
           isPlaying = true;
           bgmBtn.classList.add('playing');
           bgmBtn.textContent = '♪';
-        } catch (e) {
-          // Ignore if Web Audio is unavailable
-        }
+        }).catch(() => {
+          // Autoplay blocked or audio unavailable; user can click the music button
+        });
       }
 
       function stopAmbientMusic() {
-        if (!isPlaying || !audioCtx) return;
-        oscNodes.forEach(({ osc, master }) => {
-          try {
-            master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-            setTimeout(() => {
-              try { osc.stop(); } catch (_) {}
-            }, 650);
-          } catch (_) {}
-        });
-        oscNodes = [];
+        bgmAudio.pause();
         isPlaying = false;
         bgmBtn.classList.remove('playing');
         bgmBtn.textContent = '♫';
